@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تنبيه أمني تقني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#1F3F52;
+    --navy:#2C5468;
+    --navy-light:#3E7189;
+    --stone:#D6D9DA;
+    --stone-soft:#EDEEEE;
+    --paper:#FAFAF8;
+    --amber:#D98E2B;
+    --amber-deep:#B4701A;
+    --ink:#1A2226;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+  .stage{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+
+  /* ---------- shared stripe motif (from brand mark) ---------- */
+  .stripes{
+    position:absolute;
+    top:0; left:0;
+    width:340px;
+    height:100%;
+    z-index:0;
+    pointer-events:none;
+    overflow:hidden;
+  }
+  .stripes svg{position:absolute; top:0; left:0; height:100%; width:auto;}
+
+  /* ---------- header / nav ---------- */
+  header{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:28px 48px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:900;
+    font-size:1.15rem;
+    color:var(--navy-deep);
+    letter-spacing:.2px;
+  }
+  .brand img.brand-logo{
+    height:34px;
+    width:auto;
+    display:block;
+  }
+  .brand .dot{
+    width:10px;height:10px;border-radius:2px;
+    background:var(--amber);
+    transform:rotate(45deg);
+  }
+  .badge{
+    font-size:.75rem;
+    font-weight:500;
+    color:var(--navy-light);
+    border:1px solid var(--stone);
+    padding:6px 14px;
+    border-radius:999px;
+    background:var(--white);
+  }
+
+  /* ================= PAGE 1 : LURE ================= */
+  #page-lure{
+    display:flex;
+  }
+  .lure-main{
+    position:relative;
+    z-index:2;
+    flex:1;
+    display:flex;
+    align-items:center;
+    padding:0 48px 60px;
+  }
+  .lure-inner{
+    max-width:680px;
+    margin-inline-start:220px;
+  }
+  .eyebrow{
+    display:inline-block;
+    font-size:.8rem;
+    font-weight:700;
+    color:var(--amber-deep);
+    background:#FCEFDC;
+    padding:6px 14px;
+    border-radius:6px;
+    margin-bottom:22px;
+  }
+  h1.headline{
+    font-size:clamp(2rem, 4.2vw, 3.1rem);
+    font-weight:900;
+    line-height:1.28;
+    color:var(--navy-deep);
+    margin-bottom:18px;
+  }
+  h1.headline .accent{
+    color:var(--amber);
+  }
+  .sub{
+    font-size:1.05rem;
+    color:#4E5C63;
+    line-height:1.9;
+    margin-bottom:36px;
+    max-width:480px;
+  }
+
+  form.lure-form{
+    background:var(--white);
+    border:1px solid var(--stone);
+    border-radius:14px;
+    padding:34px;
+    max-width:600px;
+    width:100%;
+    box-shadow:0 18px 40px -20px rgba(31,63,82,.25);
+  }
+  .field-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  .field{margin-bottom:16px;}
+  .field label{
+    display:block;
+    font-size:.82rem;
+    font-weight:700;
+    color:var(--navy);
+    margin-bottom:7px;
+  }
+  .field input{
+    width:100%;
+    padding:12px 14px;
+    border:1.5px solid var(--stone);
+    border-radius:8px;
+    font-family:inherit;
+    font-size:.95rem;
+    background:var(--stone-soft);
+    transition:border-color .15s, background .15s;
+  }
+  .field input:focus{
+    outline:none;
+    border-color:var(--navy-light);
+    background:var(--white);
+  }
+  .field input.error{
+    border-color:#C0392B;
+    background:#FDEDEB;
+  }
+  .submit-btn{
+    width:100%;
+    padding:13px;
+    margin-top:6px;
+    border:none;
+    border-radius:8px;
+    background:var(--navy-deep);
+    color:var(--white);
+    font-family:inherit;
+    font-weight:700;
+    font-size:.98rem;
+    cursor:pointer;
+    transition:background .15s, transform .1s;
+  }
+  .submit-btn:hover{background:var(--navy);}
+  .submit-btn:active{transform:scale(.98);}
+  .fine{
+    font-size:.72rem;
+    color:#8B979C;
+    margin-top:12px;
+    text-align:center;
+  }
+
+  /* ================= PAGE 2 : REVEAL ================= */
+  #page-reveal{
+    display:none;
+    background:var(--navy-deep);
+    color:var(--white);
+    min-height:100vh;
+  }
+  #page-reveal .stripes svg path.s-gray{fill:rgba(255,255,255,.09);}
+  #page-reveal .stripes svg path.s-navy{fill:var(--amber);}
+  #page-reveal header .brand{color:var(--white);}
+  #page-reveal header .badge{
+    border-color:rgba(255,255,255,.25);
+    color:var(--stone);
+    background:transparent;
+  }
+
+  .reveal-main{
+    position:relative;
+    z-index:2;
+    padding:20px 48px 80px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+  .alert-icon{
+    width:76px;height:76px;
+    margin:10px 0 26px;
+  }
+  h1.alert-title{
+    font-size:clamp(2.2rem,5vw,3.4rem);
+    font-weight:900;
+    color:var(--amber);
+    margin-bottom:16px;
+  }
+  .alert-sub{
+    font-size:1.15rem;
+    line-height:1.9;
+    color:var(--stone);
+    max-width:620px;
+    margin-bottom:14px;
+  }
+  .alert-sub b{color:var(--white);}
+  .captured-note{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:999px;
+    padding:9px 18px;
+    font-size:.85rem;
+    color:var(--stone);
+    margin-bottom:52px;
+  }
+  .captured-note b{color:var(--amber);}
+
+  .tips-wrap{width:100%; max-width:920px;}
+  .tips-title{
+    font-size:1.3rem;
+    font-weight:800;
+    margin-bottom:26px;
+    color:var(--white);
+  }
+  .tips-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+    text-align:start;
+  }
+  .tip{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:12px;
+    padding:20px 22px;
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+  }
+  .tip .num{
+    flex-shrink:0;
+    width:30px;height:30px;
+    border-radius:7px;
+    background:var(--amber);
+    color:var(--navy-deep);
+    font-weight:900;
+    font-size:.85rem;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .tip .txt h3{
+    font-size:.98rem;
+    font-weight:700;
+    margin-bottom:6px;
+    color:var(--white);
+  }
+  .tip .txt p{
+    font-size:.85rem;
+    line-height:1.75;
+    color:var(--stone);
+  }
+
+  .reset-btn{
+    margin-top:48px;
+    padding:13px 32px;
+    border:1.5px solid rgba(255,255,255,.3);
+    background:transparent;
+    color:var(--white);
+    border-radius:8px;
+    font-family:inherit;
+    font-weight:700;
+    font-size:.92rem;
+    cursor:pointer;
+    transition:background .15s, border-color .15s;
+  }
+  .reset-btn:hover{background:rgba(255,255,255,.08); border-color:var(--amber);}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .stripes{width:170px;}
+    .lure-inner{margin-inline-start:150px;}
+    header{padding:22px 24px;}
+    .lure-main{padding:0 24px 40px;}
+    .tips-grid{grid-template-columns:1fr;}
+    .reveal-main{padding:16px 22px 60px;}
+  }
+  @media (max-width:600px){
+    .stripes{width:100px; opacity:.6;}
+    .lure-inner{margin-inline-start:0; padding-top:20px;}
+    h1.headline{font-size:1.9rem;}
+    form.lure-form{padding:22px;}
+    .field-row{grid-template-columns:1fr;}
+  }
+
+  :focus-visible{outline:2.5px solid var(--amber); outline-offset:2px;}
+
+  @media (prefers-reduced-motion:no-preference){
+    .lure-inner{animation:rise .6s ease both;}
+    .tip{animation:rise .5s ease both;}
+    .tip:nth-child(1){animation-delay:.05s}
+    .tip:nth-child(2){animation-delay:.1s}
+    .tip:nth-child(3){animation-delay:.15s}
+    .tip:nth-child(4){animation-delay:.2s}
+    .tip:nth-child(5){animation-delay:.25s}
+    .tip:nth-child(6){animation-delay:.3s}
+    .alert-icon{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both .1s;}
+  }
+  @keyframes rise{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
+  @keyframes pop{from{opacity:0; transform:scale(.5);} to{opacity:1; transform:scale(1);}}
+</style>
+</head>
+<body>
+
+<!-- ============= PAGE 1 : THE LURE ============= -->
+<section id="page-lure" class="stage">
+  <div class="stripes" aria-hidden="true">
+    <svg viewBox="0 0 340 800" preserveAspectRatio="xMinYMin slice" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="120" height="800" fill="var(--navy)"/>
+      <path class="s-gray" d="M -50 60 L 260 60 L 200 150 L -50 150 Z" fill="var(--stone)"/>
+      <path class="s-gray" d="M -50 190 L 300 190 L 240 280 L -50 280 Z" fill="var(--stone)"/>
+      <rect x="0" y="330" width="120" height="120" fill="var(--white)"/>
+    </svg>
+  </div>
+
+  <header>
+    <div class="brand">
+      <img class="brand-logo" src="data:image/png;base64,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" alt="FA">
+    </div>
+    <span class="badge">تحديثات حصرية</span>
+  </header>
+
+  <div class="lure-main">
+    <div class="lure-inner">
+      <span class="eyebrow">مقاعد محدودة</span>
+      <h1 class="headline">ادخل بياناتك ليصلك <span class="accent">كل جديد</span> يخص التقنية</h1>
+      <p class="sub">سجّل بياناتك الجامعية أدناه لتصلك فورًا آخر أخبار التقنية، الدورات، والفرص الحصرية المخصصة لطلاب الجامعة.</p>
+
+      <form class="lure-form" id="lureForm" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="fname">الاسم الأول</label>
+            <input type="text" id="fname" placeholder="مثال: سارة">
+          </div>
+          <div class="field">
+            <label for="uid">الرقم الجامعي</label>
+            <input type="text" id="uid" placeholder="مثال: 442xxxxxx">
+          </div>
+        </div>
+        <div class="field">
+          <label for="pw">كلمة المرور</label>
+          <input type="password" id="pw" placeholder="••••••••">
+        </div>
+        <button type="button" id="submitBtn" class="submit-btn">إرسال البيانات</button>
+        <p class="fine">لن يتم إرسال أي بيانات فعليًا — هذا تمرين توعوي محلي بالكامل.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============= PAGE 2 : THE REVEAL ============= -->
+<section id="page-reveal" class="stage">
+  <div class="stripes" aria-hidden="true">
+    <svg viewBox="0 0 340 800" preserveAspectRatio="xMinYMin slice" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="120" height="800" fill="rgba(255,255,255,.05)"/>
+      <path class="s-gray" d="M -50 60 L 260 60 L 200 150 L -50 150 Z"/>
+      <path class="s-navy" d="M -50 190 L 300 190 L 240 280 L -50 280 Z"/>
+      <rect x="0" y="330" width="120" height="120" fill="rgba(255,255,255,.05)"/>
+    </svg>
+  </div>
+
+  <header>
+    <div class="brand">
+      <img class="brand-logo" src="data:image/png;base64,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" alt="FA">
+    </div>
+    <span class="badge">تمرين توعوي</span>
+  </header>
+
+  <div class="reveal-main">
+    <svg class="alert-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2 L23 21 H1 Z" stroke="#D98E2B" stroke-width="1.6" stroke-linejoin="round"/>
+      <rect x="11.15" y="8.5" width="1.7" height="6" rx=".85" fill="#D98E2B"/>
+      <rect x="11.15" y="16" width="1.7" height="1.7" rx=".85" fill="#D98E2B"/>
+    </svg>
+
+    <h1 class="alert-title">انتبه!</h1>
+    <p class="alert-sub">هذه <b>طريقة خداع (تصيّد إلكتروني)</b> تستهدفك بالضبط كما فعلت الآن، بهدف واحد: <b>الوصول إلى بياناتك واختراق حسابك</b>.</p>
+    <div class="captured-note">لو كانت هذه صفحة حقيقية، لكانت <b>كلمة مرورك</b> الآن في يد شخص آخر.</div>
+
+    <div class="tips-wrap">
+      <p class="tips-title">كيف تحمي نفسك كطالب جامعي:</p>
+      <div class="tips-grid">
+        <div class="tip">
+          <span class="num">١</span>
+          <div class="txt"><h3>تحقّق من الرابط دائمًا</h3><p>تأكد أن النطاق هو نطاق جامعتك الرسمي قبل إدخال أي بيانات، وليس رابطًا مشابهًا له.</p></div>
+        </div>
+        <div class="tip">
+          <span class="num">٢</span>
+          <div class="txt"><h3>لا تُدخل كلمة المرور إلا في البوابة الرسمية</h3><p>لا توجد جهة مشروعة تطلب كلمة مرورك عبر رسالة أو نموذج خارجي.</p></div>
+        </div>
+        <div class="tip">
+          <span class="num">٣</span>
+          <div class="txt"><h3>احذر عروض «الحصري» و«المحدود»</h3><p>الاستعجال والإغراء أسلوب شائع لدفعك للتصرف دون تفكير.</p></div>
+        </div>
+        <div class="tip">
+          <span class="num">٤</span>
+          <div class="txt"><h3>فعّل التحقق بخطوتين</h3><p>حتى لو سُرقت كلمة المرور، تمنع طبقة الحماية الإضافية الدخول إلى حسابك.</p></div>
+        </div>
+        <div class="tip">
+          <span class="num">٥</span>
+          <div class="txt"><h3>لا تُعيد استخدام نفس كلمة المرور</h3><p>استخدم كلمة مرور مختلفة لكل خدمة حتى لا ينكشف كل شيء باختراق واحد.</p></div>
+        </div>
+        <div class="tip">
+          <span class="num">٦</span>
+          <div class="txt"><h3>بلّغ عمادة الخدمات الإلكترونية</h3><p>عند الشك في أي رسالة أو رابط، أبلغ الجهة المختصة في جامعتك فورًا.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <button class="reset-btn" id="resetBtn">الرجوع لبداية التمرين</button>
+  </div>
+</section>
+
+<script>
+  const submitBtn = document.getElementById('submitBtn');
+  const pageLure = document.getElementById('page-lure');
+  const pageReveal = document.getElementById('page-reveal');
+  const resetBtn = document.getElementById('resetBtn');
+  const inputs = ['fname','uid','pw'].map(id => document.getElementById(id));
+
+  submitBtn.addEventListener('click', function(){
+    let allFilled = true;
+    inputs.forEach(function(input){
+      if(input.value.trim() === ''){
+        allFilled = false;
+        input.classList.add('error');
+      } else {
+        input.classList.remove('error');
+      }
+    });
+    if(!allFilled) return;
+
+    // تمرين محلي بالكامل: لا يتم إرسال أي بيانات لأي جهة
+    pageLure.style.display = 'none';
+    pageReveal.style.display = 'block';
+    window.scrollTo(0,0);
+  });
+
+  inputs.forEach(function(input){
+    input.addEventListener('input', function(){
+      input.classList.remove('error');
+    });
+  });
+
+  resetBtn.addEventListener('click', function(){
+    inputs.forEach(function(input){
+      input.value = '';
+      input.classList.remove('error');
+    });
+    pageReveal.style.display = 'none';
+    pageLure.style.display = 'flex';
+    window.scrollTo(0,0);
+  });
+</script>
+
+</body>
+</html>
